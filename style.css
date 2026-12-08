@@ -1,0 +1,342 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, #70264e, #300e2d 70%, #15091d);
+  font-family: Georgia, serif;
+  color: white;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 45px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+h1 {
+  color: #ffb5e3;
+  font-size: clamp(36px, 9vw, 58px);
+  text-shadow: 0 0 15px #ff69c9, 0 0 35px #ff69c9;
+  animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+  color: #ffd5ed;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+/* TREE */
+
+.scene {
+  position: relative;
+  width: min(100%, 390px);
+  height: 550px;
+  margin-top: 75px;
+}
+
+.tree {
+  position: absolute;
+  width: 100%;
+  height: 475px;
+  top: 0;
+}
+
+/* STAR */
+
+.star {
+  position: absolute;
+  z-index: 20;
+  top: -55px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff5bd;
+  font-size: 75px;
+  text-shadow: 0 0 15px white, 0 0 40px #ff69c9;
+  animation: starGlow 1.5s infinite alternate;
+}
+
+/* FLUFFY BRANCHES */
+
+.foliage {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 48% 48% 35% 35% / 35% 35% 55% 55%;
+  background:
+    radial-gradient(ellipse at 20% 25%, #ffd7ef 0 7%, transparent 25%),
+    radial-gradient(ellipse at 75% 30%, #ffb4df 0 10%, transparent 28%),
+    radial-gradient(ellipse at 40% 75%, #f27cc3 0 12%, transparent 35%),
+    linear-gradient(145deg, #ffcae9, #ed72ba 55%, #a92f78);
+  box-shadow:
+    inset 0 8px 15px #ffffff55,
+    inset 0 -15px 20px #92215e55,
+    0 0 18px #ff69c966;
+}
+
+/* Curved overlapping branch tiers */
+
+.tier1 {
+  top: 0;
+  width: 105px;
+  height: 115px;
+  z-index: 5;
+}
+
+.tier2 {
+  top: 65px;
+  width: 180px;
+  height: 145px;
+  z-index: 4;
+}
+
+.tier3 {
+  top: 135px;
+  width: 255px;
+  height: 145px;
+  z-index: 3;
+}
+
+.tier4 {
+  top: 220px;
+  width: 325px;
+  height: 150px;
+  z-index: 2;
+}
+
+.tier5 {
+  top: 300px;
+  width: 375px;
+  height: 150px;
+  z-index: 1;
+}
+
+/* FOLIAGE TEXTURE */
+
+.foliage::before,
+.foliage::after {
+  content: "";
+  position: absolute;
+  width: 75%;
+  height: 35%;
+  background: linear-gradient(135deg, #ffd8f0, #ec76bc, #c53b8e);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 5px #ffb6e5);
+}
+
+.foliage::before {
+  top: 10%;
+  left: -4%;
+  transform: rotate(-15deg);
+}
+
+.foliage::after {
+  top: 12%;
+  right: -4%;
+  transform: rotate(15deg);
+}
+
+/* ORNAMENTS */
+
+.ornaments {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.ball {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, white, #ffcae9 35%, #d43c91 85%);
+  box-shadow: 0 0 12px #ffb6e5;
+}
+
+.b1 { top: 9%; left: 40%; }
+.b2 { top: 22%; left: 23%; width: 27px; height: 27px; }
+.b3 { top: 25%; left: 72%; }
+.b4 { top: 38%; left: 39%; width: 28px; height: 28px; }
+.b5 { top: 43%; left: 78%; }
+.b6 { top: 51%; left: 17%; width: 25px; height: 25px; }
+.b7 { top: 59%; left: 56%; width: 29px; height: 29px; }
+.b8 { top: 65%; left: 82%; }
+.b9 { top: 73%; left: 30%; width: 28px; height: 28px; }
+.b10 { top: 80%; left: 66%; }
+.b11 { top: 87%; left: 43%; }
+.b12 { top: 45%; left: 55%; width: 18px; height: 18px; }
+
+/* RIBBONS */
+
+.bow {
+  position: absolute;
+  font-size: 40px;
+  filter: drop-shadow(0 0 8px #ff8fd0);
+}
+
+.bow1 { top: 17%; left: 43%; }
+.bow2 { top: 39%; left: 18%; }
+.bow3 { top: 58%; left: 64%; }
+.bow4 { top: 76%; left: 38%; }
+
+/* SPARKLES */
+
+.spark {
+  position: absolute;
+  color: #fff7c7;
+  font-size: 22px;
+  text-shadow: 0 0 12px white, 0 0 20px #ff69c9;
+  animation: twinkle 1s infinite alternate;
+}
+
+.s1 { top: 15%; left: 65%; }
+.s2 { top: 32%; left: 30%; }
+.s3 { top: 47%; left: 48%; }
+.s4 { top: 68%; left: 18%; }
+.s5 { top: 80%; left: 75%; }
+.s6 { top: 29%; left: 83%; }
+
+/* TRUNK */
+
+.trunk {
+  position: absolute;
+  top: 435px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 70px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #99516e, #e6a4c3, #99516e);
+}
+
+/* GIFTS */
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  font-size: 43px;
+}
+
+.ground span:nth-child(2) {
+  font-size: 48px;
+}
+
+/* SNOWMAN AND TEDDY */
+
+.friends {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 52px;
+}
+
+/* MUSIC */
+
+.music {
+  width: min(350px, 95%);
+  padding: 22px;
+  margin-top: 20px;
+  border: 2px solid #ffb6e5;
+  border-radius: 22px;
+  background: #ffffff12;
+  box-shadow: 0 0 25px #ff69c966;
+  backdrop-filter: blur(8px);
+}
+
+.music h2 {
+  color: #ffc3e7;
+  margin-bottom: 18px;
+  font-size: 22px;
+}
+
+.music iframe {
+  width: 100%;
+  height: 180px;
+  border: 2px solid #ffb6e5;
+  border-radius: 15px;
+}
+
+.music p {
+  margin-top: 15px;
+  color: #ffd6ef;
+}
+
+footer {
+  margin-top: 30px;
+  color: #ffb6e5;
+  font-size: 14px;
+}
+
+/* SNOW */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 10% 10%, white 50%, transparent),
+    radial-gradient(3px 3px at 30% 40%, white 50%, transparent),
+    radial-gradient(4px 4px at 70% 20%, white 50%, transparent),
+    radial-gradient(3px 3px at 90% 60%, white 50%, transparent),
+    radial-gradient(2px 2px at 50% 80%, white 50%, transparent);
+  background-size: 180px 180px;
+  animation: snowfall 8s linear infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff69c9; }
+  to { text-shadow: 0 0 30px #ff69c9, 0 0 45px #ffb6e5; }
+}
+
+@keyframes starGlow {
+  from { filter: brightness(.8); }
+  to { filter: brightness(1.6); }
+}
+
+@keyframes twinkle {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+
+@keyframes snowfall {
+  from { background-position: 0 0; }
+  to { background-position: 0 500px; }
+}
+
+/* MOBILE */
+
+@media (max-width: 400px) {
+  .scene {
+    transform: scale(.88);
+    transform-origin: top center;
+    margin-bottom: -60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+  }
+}
